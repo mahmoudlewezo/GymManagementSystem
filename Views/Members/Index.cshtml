@@ -1,0 +1,99 @@
+﻿@model IEnumerable<GymManagementSystem.Models.Member>
+
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Members</h2>
+            <p class="text-muted mb-0">Manage gym members</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Add Member
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(member.Photo))
+                                    {
+                                        <img src="@member.Photo"
+                                             width="45" height="45"
+                                             class="rounded-circle"
+                                             style="object-fit:cover" />
+                                    }
+                                    else
+                                    {
+                                        <div class="rounded-circle bg-secondary-subtle d-flex align-items-center justify-content-center"
+                                             style="width:45px;height:45px">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="fw-semibold">@member.Name</td>
+                                <td>@member.Email</td>
+                                <td>@member.Phone</td>
+                                <td>@member.Gender</td>
+                                <td>@member.JoinDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="Details" asp-route-id="@member.Id"
+                                           class="btn btn-sm btn-outline-info">
+                                            Details
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@member.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Edit
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@member.Id"
+                                           class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-people fs-1 text-muted"></i>
+                        <h5 class="mt-3">No members found</h5>
+                        <p class="text-muted">Start by adding your first member.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
